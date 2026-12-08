@@ -1136,7 +1136,7 @@ proofsBox.innerHTML = rev.map(function (p, i) {
     badge = '';
   }
   var shot = p.img
-    ? '<div class="pshot" data-i="' + shots.indexOf(p) + '"><img src="' + p.img + '" width="' + p.w + '" height="' + p.h + '" alt="הוכחה" decoding="async"' + (Math.abs(i - CI) <= 4 ? '' : ' loading="lazy"') + '></div>'
+    ? '<div class="pshot" data-i="' + shots.indexOf(p) + '"><img src="' + p.img + '" width="' + p.w + '" height="' + p.h + '" alt="הוכחה" data-n="' + p.img + '" onerror="pFB()" decoding="async"' + (Math.abs(i - CI) <= 4 ? '' : ' loading="lazy"') + '></div>'
     : '';
   var note = p.note ? '<div class="pnote">' + esc(p.note) + '</div>' : '';
   return '<article class="pcard' + '' + '">' +
@@ -1175,6 +1175,18 @@ function pStep(dir) {
 pPrev.addEventListener('click', function (e) { e.stopPropagation(); pStep(1); });
 pNext.addEventListener('click', function (e) { e.stopPropagation(); pStep(-1); });
 var tx = null;
+
+var PDl = 0;
+window.pFB = function () {
+  if (PDl) return; PDl = 1;
+  var s = document.createElement('script'); s.src = 'proofs.js';
+  s.onload = function () {
+    var D = window.PROOF_DATA || {};
+    rev.forEach(function (p) { if (p.img && D[p.img]) p.img = D[p.img]; });
+    proofsBox.querySelectorAll('.pshot img').forEach(function (im) { var n = im.getAttribute('data-n'); if (D[n]) im.src = D[n]; });
+  };
+  document.head.appendChild(s);
+};
 proofsBox.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
 proofsBox.addEventListener('touchend', function (e) { if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 40) pStep(dx < 0 ? 1 : -1); }, { passive: true });
 proofsBox.addEventListener('scroll', pArrows, { passive: true });
