@@ -546,6 +546,18 @@ body { overflow-x: clip; max-width: 100vw; }
 .endsec p{margin:0;max-width:520px;color:#c9d2e0;font-size:clamp(1rem,3.4vw,1.25rem);line-height:1.7}
 .endsec .btn{margin-top:14px;font-size:1.15rem;padding:16px 38px}
 .endsec .esub{font-size:.95rem;opacity:.8}
+
+.rvrow{margin:46px auto 34px;text-align:center}
+.rvrow h2{margin:0 0 18px;font-size:clamp(1.4rem,3.2vw,2rem);font-weight:900;background:linear-gradient(180deg,#fff3c4 0%,#f6cf68 28%,#d99a2b 62%,#f0c15a 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.rvlist{display:flex;justify-content:center;flex-wrap:wrap;gap:20px}
+.rvcard{position:relative;width:min(300px,86vw);aspect-ratio:9/16;border-radius:16px;overflow:hidden;border:1.5px solid #ffc828;background:#000;line-height:0;box-shadow:0 0 22px rgba(255,200,40,.22),inset 0 0 22px rgba(255,200,40,.16)}
+.rvcard video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.rvplay{position:absolute;inset:0;display:grid;place-items:center;cursor:pointer;border:0;padding:0;background:rgba(0,0,0,.28);transition:background .2s}
+.rvplay:hover{background:rgba(0,0,0,.12)}
+.rvplay span{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#ffd75e,#e0a21a);box-shadow:0 0 28px rgba(255,200,40,.55),0 6px 18px rgba(0,0,0,.5);transition:transform .2s}
+.rvplay:hover span{transform:scale(1.08)}
+.rvplay svg{width:38px;height:38px;fill:#1b1200;margin-inline-start:6px}
+.rvcard.on .rvplay{display:none}
 </style>
 </head>
 <body>
@@ -694,6 +706,19 @@ window.onerror = function (msg, src, line) {
       <p class="rev-sub">לחצו על החצים בצדדים כדי לראות עוד הוכחות</p>
 
       <div class="pwrap"><div class="proofs" id="proofs" dir="rtl"></div><button class="parrow pr" id="pPrev" type="button" aria-label="הקודם">›</button><button class="parrow pl" id="pNext" type="button" aria-label="הבא">‹</button></div>
+
+
+      <div class="rvrow">
+        <h2>סרטוני הוכחות</h2>
+        <div class="rvlist">
+          <div class="rvcard">
+            <video preload="none" playsinline poster="rv1-thumb.jpg" controls>
+              <source src="rv1.mp4" type="video/mp4">
+            </video>
+            <button class="rvplay" type="button" aria-label="נגן סרטון"><span><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
+          </div>
+        </div>
+      </div>
 
       <a class="discord-more" href="https://discord.gg/UnsdZjTeTf" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><use href="#dc"/></svg>
@@ -1370,6 +1395,14 @@ draw();
 </script>
 <script>
 ['copy','cut','selectstart','dragstart'].forEach(function (ev) { document.addEventListener(ev, function (e) { e.preventDefault(); }); });
+
+document.querySelectorAll('.rvcard').forEach(function (c) {
+  var v = c.querySelector('video'), b = c.querySelector('.rvplay');
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.rvcard video').forEach(function (o) { if (o !== v) o.pause(); });
+    c.classList.add('on'); v.muted = false; v.volume = 1; v.play();
+  });
+});
 </script>
 </body>
 </html>
