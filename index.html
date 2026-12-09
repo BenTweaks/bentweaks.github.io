@@ -17,6 +17,7 @@
 <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="favicon-192.png">
 <meta name="theme-color" content="#05050f">
+<meta name="color-scheme" content="dark">
 <meta property="og:image" content="https://bentweaks.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,10 +26,13 @@
 <meta name="keywords" content="BenTweaks, בן טוויקים, טוויקים, טוויקים למחשב, טוויקר ישראלי, שיפור FPS, הורדת דילאי, אופטימיזציה ל-Windows, Input Delay, פינג נמוך">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "BenTweaks", "alternateName": ["Ben Tweaks", "בן טוויקס", "בן טוויקים"], "url": "https://bentweaks.github.io/"}</script>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "BenTweaks", "alternateName": ["בן טוויקס", "בן טוויקים", "Ben Tweaks"], "url": "https://bentweaks.github.io/", "description": "BenTweaks (בן טוויקים): שירות ישראלי לטוויקים ואופטימיזציה ל-Windows. יותר FPS, פחות Input Delay ו-Latency לגיימרים. הוכחות אמיתיות מלקוחות, חבילות מ-90 ש\"ח.", "inLanguage": "he", "areaServed": {"@type": "Country", "name": "Israel"}, "sameAs": ["https://www.tiktok.com/@bentweaks", "https://discord.gg/UnsdZjTeTf"], "priceRange": "₪90-₪180", "serviceType": "Windows performance tweaking for gaming PCs", "hasOfferCatalog": {"@type": "OfferCatalog", "name": "חבילות טוויקים", "itemListElement": [{"@type": "Offer", "name": "טוויקים", "price": "90", "priceCurrency": "ILS"}, {"@type": "Offer", "name": "טוויקים פרימיום", "price": "130", "priceCurrency": "ILS"}, {"@type": "Offer", "name": "טוויקים לפרואים", "price": "180", "priceCurrency": "ILS"}]}}]</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Heebo:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 * { margin: 0; box-sizing: border-box; }
-html { scroll-behavior: auto; }
+html { color-scheme: dark; scroll-behavior: auto; background: #05050f; overscroll-behavior-y: none; }
+body { background-color: #05050f; overscroll-behavior-y: none; }
 html, body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 img { -webkit-user-drag: none; user-drag: none; }
 body {
@@ -547,17 +551,24 @@ body { overflow-x: clip; max-width: 100vw; }
 .endsec .btn{margin-top:14px;font-size:1.15rem;padding:16px 38px}
 .endsec .esub{font-size:.95rem;opacity:.8}
 
-.rvrow{margin:46px auto 34px;text-align:center}
+.rvrow{width:min(1240px,96vw);margin:46px calc(50% - min(1240px,96vw)/2) 34px;text-align:center}
 .rvrow h2{margin:0 0 18px;font-size:clamp(1.4rem,3.2vw,2rem);font-weight:900;background:linear-gradient(180deg,#fff3c4 0%,#f6cf68 28%,#d99a2b 62%,#f0c15a 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 .rvlist{display:flex;justify-content:center;flex-wrap:wrap;gap:20px}
-.rvcard{position:relative;width:min(300px,86vw);aspect-ratio:9/16;border-radius:16px;overflow:hidden;border:1.5px solid #ffc828;background:#000;line-height:0;box-shadow:0 0 22px rgba(255,200,40,.22),inset 0 0 22px rgba(255,200,40,.16)}
-.rvcard video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.rvcard{position:relative;width:min(240px,86vw);aspect-ratio:9/16;border-radius:16px;overflow:hidden;border:1.5px solid #ffc828;background:#000;line-height:0;box-shadow:0 0 22px rgba(255,200,40,.22),inset 0 0 22px rgba(255,200,40,.16)}
+.rvcard video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
 .rvplay{position:absolute;inset:0;display:grid;place-items:center;cursor:pointer;border:0;padding:0;background:rgba(0,0,0,.28);transition:background .2s}
 .rvplay:hover{background:rgba(0,0,0,.12)}
-.rvplay span{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#ffd75e,#e0a21a);box-shadow:0 0 28px rgba(255,200,40,.55),0 6px 18px rgba(0,0,0,.5);transition:transform .2s}
+.rvplay span{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#ffd75e,#e0a21a);box-shadow:0 0 28px rgba(255,200,40,.55),0 6px 18px rgba(0,0,0,.5);transition:transform .2s}
 .rvplay:hover span{transform:scale(1.08)}
-.rvplay svg{width:38px;height:38px;fill:#1b1200;margin-inline-start:6px}
+.rvplay svg{width:54px;height:54px;fill:#1b1200;margin-inline-start:6px}
 .rvcard.on .rvplay{display:none}
+
+@media (max-width:380px){.nav{gap:4px}.nav-brand img{width:30px;height:30px}.nav-links{gap:0}.nav-links a{padding:8px 6px;font-size:.76rem}.nav-cta{padding:8px 9px}}
+@media (max-width:720px){.nav-links a{padding-top:10px;padding-bottom:10px}}
+@media (max-width:640px){.parrow{width:36px;height:36px}}
+.endsec .esub{display:inline-block;padding:12px 18px}
+
+@media (hover:none){.down:hover{background:rgba(8,8,22,.8);transform:none}.nav-links a:hover,.nav-cta:hover,.discord-more:hover{background:revert-layer;transform:none;box-shadow:none}}
 </style>
 </head>
 <body>
@@ -714,6 +725,24 @@ window.onerror = function (msg, src, line) {
           <div class="rvcard">
             <video preload="none" playsinline poster="rv1-thumb.jpg" controls>
               <source src="rv1.mp4" type="video/mp4">
+            </video>
+            <button class="rvplay" type="button" aria-label="נגן סרטון"><span><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
+          </div>
+          <div class="rvcard">
+            <video preload="none" playsinline poster="rv2-thumb.jpg" controls>
+              <source src="rv2.mp4" type="video/mp4">
+            </video>
+            <button class="rvplay" type="button" aria-label="נגן סרטון"><span><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
+          </div>
+          <div class="rvcard" style="width:min(400px,92vw);aspect-ratio:762/480">
+            <video preload="none" playsinline poster="rv3-thumb.jpg" controls>
+              <source src="rv3.mp4" type="video/mp4">
+            </video>
+            <button class="rvplay" type="button" aria-label="נגן סרטון"><span><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
+          </div>
+          <div class="rvcard">
+            <video preload="none" playsinline poster="rv4-thumb.jpg" controls>
+              <source src="rv4.mp4" type="video/mp4">
             </video>
             <button class="rvplay" type="button" aria-label="נגן סרטון"><span><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
           </div>
@@ -1131,7 +1160,9 @@ var PROOFS = [
   {"img": "082.jpg", "before": null, "after": null, "w": 498, "h": 89},
   {"img": "088.jpg", "before": null, "after": null, "w": 602, "h": 97},
   {"img": "087.jpg", "before": null, "after": null, "w": 485, "h": 71},
-  {"img": "091.jpg", "before": null, "after": null, "w": 760, "h": 65}
+  {"img": "091.jpg", "before": null, "after": null, "w": 760, "h": 65},
+  {"img": "105.jpg", "before": 898, "after": 1113, "w": 337, "h": 274},
+  {"img": "106.jpg", "before": 275, "after": 358, "w": 590, "h": 218}
 ];
 
 // קודם הוכחות שאושרו, ובתוכן לפי גודל השיפור
@@ -1218,7 +1249,7 @@ proofsBox.addEventListener('scroll', pArrows, { passive: true });
 window.addEventListener('resize', pArrows);
 window.addEventListener('load', function () {
   var q = rev.map(function (p) { return p.img; }).filter(Boolean), k = 0;
-  function nxt() { if (k >= q.length) return; var im = new Image(); im.onload = im.onerror = function () { setTimeout(nxt, 60); }; im.src = q[k++]; }
+  function nxt() { if (k >= q.length) return; var im = new Image(); im.onload = function () { setTimeout(nxt, 60); }; im.onerror = function () { k = q.length; }; im.src = q[k++]; }
   setTimeout(nxt, 1500);
 });
 function pCenterIdx() { for (var i = 0; i < rev.length; i++) if (rev[i].c) return i; return 0; }
